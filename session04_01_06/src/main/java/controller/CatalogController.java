@@ -34,11 +34,16 @@ public class CatalogController extends HttpServlet {
 
         } else if (action.equals("deleteCatalog")) {
             int id = Integer.parseInt(req.getParameter("id"));
-            boolean delete = catalogServiceImp.deleteCatalog(id);
-            if (delete) {
+            if (catalogServiceImp.isNotHaveProduct(id)) {
+                catalogServiceImp.deleteCatalog(id);
                 displayCatalogs(req, resp);
             } else {
-                req.getRequestDispatcher("view/error.jsp").forward(req, resp);
+                boolean update = catalogServiceImp.updateUnactiveCatalog(id);
+                if (update) {
+                    displayCatalogs(req, resp);
+                } else {
+                    req.getRequestDispatcher("view/error.jsp").forward(req, resp);
+                }
             }
         }
     }
@@ -62,7 +67,7 @@ public class CatalogController extends HttpServlet {
             catalog.setId(Integer.parseInt(req.getParameter("id")));
             catalog.setName(req.getParameter("name"));
             catalog.setDescription(req.getParameter("description"));
-            catalog.setStatus(Boolean.valueOf(req.getParameter("staus")));
+            catalog.setStatus(Boolean.valueOf(req.getParameter("status")));
             boolean result = catalogServiceImp.updateCatalog(catalog);
             if (result) {
                 displayCatalogs(req, resp);

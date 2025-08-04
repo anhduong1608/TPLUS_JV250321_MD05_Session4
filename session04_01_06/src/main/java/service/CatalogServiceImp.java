@@ -37,4 +37,14 @@ public class CatalogServiceImp implements CatalogServiceDao {
     public boolean deleteCatalog(int id) {
         return catalogImp.deleteCatalog(id);
     }
+
+    @Override
+    public boolean isNotHaveProduct(int catalogId) {
+        return catalogImp.isNotHaveProduct(catalogId);
+    }
+
+    @Override
+    public boolean updateUnactiveCatalog(int catalogId) {
+        return catalogImp.updateUnactiveCatalog(catalogId);
+    }
 }

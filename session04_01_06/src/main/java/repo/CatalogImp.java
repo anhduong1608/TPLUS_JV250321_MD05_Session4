@@ -130,4 +130,50 @@ public class CatalogImp implements CatalogDao {
         return false;
     }
 
+    @Override
+    public boolean isNotHaveProduct(int categoryId) {
+        Connection conn = null;
+        CallableStatement stmt = null;
+        try {
+            conn = ConnectionDB.openConnection();
+            stmt = conn.prepareCall("{CALL catagory_management.is_not_product(?,?)}");
+            stmt.setInt(1, categoryId);
+            stmt.registerOutParameter(2, java.sql.Types.INTEGER);
+            stmt.execute();
+            int value = stmt.getInt(2);
+            if (value == 0) {
+                return true;
+            }
+            return false;
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            ConnectionDB.closeConnection(stmt, conn);
+        }
+        return false;
+    }
+
+    @Override
+    public boolean updateUnactiveCatalog(int idCatalog) {
+        Connection conn = null;
+        CallableStatement stmt = null;
+        try {
+            conn = ConnectionDB.openConnection();
+            stmt = conn.prepareCall("{CALL catagory_management.update_unactive(?)}");
+            stmt.setInt(1, idCatalog);
+            int affected = stmt.executeUpdate();
+            if (affected > 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            ConnectionDB.closeConnection(stmt, conn);
+        }
+        return false;
+    }
+
 }

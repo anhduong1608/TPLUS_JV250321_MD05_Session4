@@ -11,4 +11,6 @@ public interface CatalogServiceDao {
     Catalog getCatalog(int id) ;
     boolean updateCatalog(Catalog catalog) ;
     boolean deleteCatalog(int id) ;
+    boolean isNotHaveProduct(int catalogId) ;
+    boolean updateUnactiveCatalog(int catalogId) ;
 }

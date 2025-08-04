@@ -1,0 +1,68 @@
+create database catagory_management;
+use catagory_management;
+create table if not exists category
+(
+    id          int auto_increment primary key,
+    cate_name   varchar(100),
+    description varchar(255),
+    status      bit default 1
+);
+insert into category (cate_name, description, status)
+values ('Electronics', 'Thiết bị điện tử và công nghệ', 1),
+       ('Books', 'Sách học tập, kỹ năng, tiểu thuyết', 1),
+       ('Clothing', 'Thời trang nam nữ, phụ kiện', 1),
+       ('Furniture', 'Nội thất gia đình và văn phòng', 0),
+       ('Sports', 'Dụng cụ thể thao, thể hình', 1);
+
+delimiter &&
+create procedure find_all_catalog()
+begin
+    select * from category;
+end &&
+create procedure find_by_id(sId int)
+begin
+    select * from category where id = sId;
+end &&
+create procedure update_catalog(uId int,
+                                uName varchar(50),
+                                uDescrip varchar(100),
+                                uStatus bit)
+begin
+    update category
+    set cate_name  = uName,
+        description=uDescrip,
+        status=uStatus
+    where id = uId;
+end &&
+create procedure delete_catalog(dId int)
+begin
+    delete from category where id = dId;
+end &&
+delimiter &&
+
+delimiter &&
+create procedure add_catalog(nName varchar(50), ndescription varchar(100))
+begin
+    insert into category (cate_name, description) VALUES (nName, ndescription);
+end &&
+delimiter &&
+create table product
+(
+    product_id  int primary key auto_increment,
+    category_id int,
+    constraint foreign key (category_id) references category (id)
+);
+
+delimiter &&
+create procedure is_not_product(cId int, out result int)
+begin
+    select count(product.product_id) from product where category_id = cId;
+end &&
+delimiter &&
+
+delimiter &&
+create procedure update_unactive(catalogId int)
+begin
+    update category set status= false where id = catalogId;
+end &&
+delimiter &&
